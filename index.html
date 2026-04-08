@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why AYCE — AYCE Capital</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --teal: #1B6B5A;
+    --teal-dark: #155A4B;
+    --teal-light: #E8F0ED;
+    --gold: #C8A960;
+    --cream: #FAF8F5;
+    --white: #FFFFFF;
+    --charcoal: #2D2D2D;
+    --text-body: #4A4A4A;
+    --text-muted: #7A7A7A;
+    --border-light: #E2DDD5;
+    --sage-bg: #F0F4F1;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--charcoal);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--teal);
+  }
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: var(--teal);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 18px; height: 18px; fill: white; }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--teal); }
+
+  /* ── HERO BANNER ── */
+  .hero-banner {
+    position: relative;
+    height: 260px;
+    background: linear-gradient(135deg, rgba(27,107,90,0.85), rgba(21,90,75,0.7)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><rect fill="%231B6B5A" width="800" height="400"/><circle cx="600" cy="100" r="80" fill="%23C8A960" opacity="0.15"/><circle cx="200" cy="300" r="120" fill="%23ffffff" opacity="0.05"/></svg>');
+    background-size: cover;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 60px 40px;
+    overflow: hidden;
+  }
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(200,169,96,0.12));
+  }
+  .hero-banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── SECTION UTILITY ── */
+  .section { padding: 80px 60px; }
+  .section--cream { background: var(--cream); }
+  .section--sage { background: var(--sage-bg); }
+  .section--teal { background: var(--teal); color: var(--white); }
+
+  /* ── WHY AYCE EXISTS ── */
+  .why-exists { max-width: 1100px; margin: 0 auto; }
+  .why-exists h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--teal);
+    margin-bottom: 40px;
+    line-height: 1.2;
+  }
+  .why-exists-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .why-exists-grid p {
+    font-size: 16px;
+    color: var(--text-body);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .founder-callout {
+    background: var(--teal);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 36px;
+    margin-top: 12px;
+  }
+  .founder-callout p {
+    color: rgba(255,255,255,0.9) !important;
+    font-size: 15px;
+    line-height: 1.8;
+    font-style: italic;
+  }
+  .founder-callout .attribution {
+    margin-top: 16px;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  /* ── GUIDING VALUES ── */
+  .values-section { text-align: center; max-width: 900px; margin: 0 auto; }
+  .values-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  .values-section .subtitle {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 48px;
+  }
+  .values-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .value-card {
+    padding: 40px 28px;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    background: var(--white);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(27,107,90,0.08);
+  }
+  .value-icon {
+    width: 56px; height: 56px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--teal);
+    font-size: 24px;
+  }
+  .value-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .value-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── WHAT DOESN'T CHANGE ── */
+  .doesnt-change { max-width: 1100px; margin: 0 auto; }
+  .doesnt-change h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--teal);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .doesnt-change .subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 48px;
+  }
+  .preserved-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 0;
+  }
+  .preserved-item {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+  }
+  .preserved-icon {
+    width: 64px; height: 64px;
+    margin: 0 auto 16px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .preserved-icon svg {
+    width: 28px; height: 28px;
+    stroke: var(--teal);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .preserved-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  /* ── HOW WE SUPPORT ── */
+  .support-section { max-width: 1100px; margin: 0 auto; }
+  .support-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .support-section .subtitle {
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+    font-size: 16px;
+    margin-bottom: 48px;
+  }
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .support-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 24px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    transition: background 0.2s;
+  }
+  .support-card:hover {
+    background: rgba(255,255,255,0.12);
+  }
+  .support-check {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .support-check svg {
+    width: 14px; height: 14px;
+    stroke: var(--white);
+    fill: none;
+    stroke-width: 2.5;
+  }
+  .support-card p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.6;
+  }
+
+  /* ── IDEAL MSP ── */
+  .ideal-msp { max-width: 1100px; margin: 0 auto; }
+  .ideal-msp h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--teal);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .ideal-msp .subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 48px;
+  }
+  .msp-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .msp-col h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--teal);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--teal);
+    display: inline-block;
+  }
+  .msp-col ul {
+    list-style: none;
+    padding: 0;
+  }
+  .msp-col ul li {
+    font-size: 16px;
+    color: var(--text-body);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .msp-col ul li:last-child { border-bottom: none; }
+  .msp-bullet {
+    width: 8px; height: 8px;
+    background: var(--teal);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── INTANGIBLE DETAIL CARDS ── */
+  .intangible-detail {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .intangible-card {
+    padding: 32px;
+    border-radius: 12px;
+    background: var(--white);
+    border-left: 4px solid var(--teal);
+  }
+  .intangible-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--teal);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .intangible-card p {
+    font-size: 15px;
+    color: var(--text-body);
+    line-height: 1.8;
+  }
+
+  /* ── PROMISE BANNER ── */
+  .promise-banner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .promise-banner blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--teal);
+    line-height: 1.5;
+    position: relative;
+    padding: 0 40px;
+  }
+  .promise-banner blockquote::before {
+    content: '\201C';
+    font-size: 80px;
+    color: var(--gold);
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+  .cta-section h2 span {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 6px;
+  }
+  .cta-section p {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+  .cta-btn {
+    display: inline-block;
+    padding: 14px 40px;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .cta-btn:hover { background: var(--teal-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 48px 60px 24px;
+    border-top: 1px solid var(--border-light);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 32px;
+  }
+  .footer-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .footer-value {
+    font-size: 15px;
+    color: var(--text-body);
+    line-height: 1.6;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-top: 20px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  /* ── ANNOTATION BADGE ── */
+  .annotation {
+    display: inline-block;
+    background: #FFF3CD;
+    border: 1px solid #FFD54F;
+    color: #8B6914;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg>
+    </div>
+    <span class="logo-text">AYCE Capital</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#" class="active">Why Us</a></li>
+    <li><a href="#">Team</a></li>
+    <li><a href="#">Value</a></li>
+    <li><a href="#">Press</a></li>
+    <li><a href="#">Testimonials</a></li>
+    <li><a href="#">Partner Stories</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero-banner">
+  <h1>Why AYCE</h1>
+</div>
+
+<!-- WHY AYCE EXISTS -->
+<section class="section">
+  <div class="why-exists">
+    <h2>Why AYCE Exists</h2>
+    <div class="why-exists-grid">
+      <div>
+        <p>With money flowing into the MSP space, you have options. When selling your business you have a decision to make &mdash; what do you want to happen to your clients, your employees, and your business?</p>
+        <p>Other acquirers want MSPs to fit into nice little boxes, fit into their tech stack, hit specific financial metrics, integrate with the corporate blob, lose the identity that you built your business on.</p>
+        <p>Phil and Will founded AYCE Capital to be a <strong>forever home for MSPs</strong>. Built on one singular idea: continue what made our MSP partners special and help them through the next chapter of their growth story.</p>
+      </div>
+      <div>
+        <div class="founder-callout">
+          <p>The most important factor at AYCE is good people executing good processes. Relationships are paramount.</p>
+          <p style="margin-top: 16px;">The promise at AYCE is that you will never run into the corporate blob &mdash; we do not treat you as a number.</p>
+          <div class="attribution">&mdash; Phil &amp; Will, Founders</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDING VALUES -->
+<section class="section section--cream">
+  <div class="values-section">
+    <h2>AYCE Guiding Values</h2>
+    <p class="subtitle">The principles that drive every partnership we build.</p>
+    <div class="values-cards">
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Quick</h3>
+        <p>We move fast and respect your time. No drawn-out processes or unnecessary delays.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <h3>Fair</h3>
+        <p>Transparent deal structures and equitable terms that work for both sides.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Honest</h3>
+        <p>Straightforward communication from day one. No hidden agendas, no surprises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT DOESN'T CHANGE -->
+<section class="section">
+  <div class="doesnt-change">
+    <h2>What Doesn't Change</h2>
+    <p class="subtitle">When you partner with AYCE, the things that matter most stay exactly as they are.</p>
+    <div class="preserved-grid">
+      <div class="preserved-item">
+        <div class="preserved-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 7h-3V4c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11h20V9c0-1.1-.9-2-2-2zM9 4h6v3H9V4zm10 14H5v-3h14v3z"/></svg>
+        </div>
+        <h4>Your Brand</h4>
+      </div>
+      <div class="preserved-item">
+        <div class="preserved-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        </div>
+        <h4>Your Team</h4>
+      </div>
+      <div class="preserved-item">
+        <div class="preserved-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h4>Your Customer Relationships</h4>
+      </div>
+      <div class="preserved-item">
+        <div class="preserved-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <h4>Your Culture</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE SUPPORT -->
+<section class="section section--teal">
+  <div class="support-section">
+    <h2>How We Support Our Partners</h2>
+    <p class="subtitle">The resources, expertise, and infrastructure that come with joining the AYCE family.</p>
+    <div class="support-grid">
+      <div class="support-card">
+        <div class="support-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <p><strong>Professional Sales Leadership</strong> to drive organic growth, improve sales hiring, training, and goal-setting through AYCE's internal CRO</p>
+      </div>
+      <div class="support-card">
+        <div class="support-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <p><strong>Internal Group Finance Team</strong> led by our CFO for accounting, budgeting, and financial oversight</p>
+      </div>
+      <div class="support-card">
+        <div class="support-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <p><strong>Peer Group Access</strong> with the AYCE partner group for best practices across product, technology, service, pricing, sales, leadership, staffing, finance, and HR</p>
+      </div>
+      <div class="support-card">
+        <div class="support-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <p><strong>Expert Resources</strong> and internal support to help tackle long-term projects that have been sitting at the corner of your desk</p>
+      </div>
+      <div class="support-card">
+        <div class="support-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <p><strong>White Glove Vendor Support</strong> from partners in the MSP channel, plus preferred vendor pricing</p>
+      </div>
+      <div class="support-card">
+        <div class="support-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <p><strong>Shared Resources &amp; Expertise</strong> in AI and cybersecurity to keep your business at the leading edge</p>
+      </div>
+      <div class="support-card">
+        <div class="support-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <p><strong>Full In-House M&amp;A Team</strong> who can help grow your business through acquisition tuck-ins</p>
+      </div>
+      <div class="support-card">
+        <div class="support-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <p><strong>Access to Capital</strong> for investing in and growing your business</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR IDEAL MSP -->
+<section class="section section--cream">
+  <div class="ideal-msp">
+    <h2>Our Ideal MSP</h2>
+    <p class="subtitle">We operate in the lower middle market, partnering with MSPs that share our values.</p>
+    <div class="msp-columns">
+      <div class="msp-col">
+        <h3>Tangible</h3>
+        <ul>
+          <li><span class="msp-bullet"></span> $2 &ndash; 6 Million in Revenue</li>
+          <li><span class="msp-bullet"></span> 7 &ndash; 35 Employees</li>
+          <li><span class="msp-bullet"></span> Headquartered in Canada or the Northeastern U.S.</li>
+          <li><span class="msp-bullet"></span> 5+ Year Operating History</li>
+        </ul>
+      </div>
+      <div class="msp-col">
+        <h3>Intangible</h3>
+        <ul>
+          <li><span class="msp-bullet"></span> Good people executing good processes</li>
+          <li><span class="msp-bullet"></span> The trusted IT advisor to your clients</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Intangible detail cards -->
+    <div class="intangible-detail">
+      <div class="intangible-card">
+        <h4>Good people executing good processes</h4>
+        <p>MSPs are a people-based business; we want good-intentioned and competent people who are consistently executing on a strong set of processes and procedures.</p>
+      </div>
+      <div class="intangible-card">
+        <h4>The trusted IT advisor to your clients</h4>
+        <p>We are looking for MSPs that are trusted wholeheartedly by their clients for all their IT needs, just like an accountant would be for their taxes, or a lawyer would be for their legal matters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE QUOTE -->
+<section class="section">
+  <div class="promise-banner">
+    <blockquote>
+      The promise at AYCE is that you will never run into the corporate blob. We do not treat you as a number. Relationships are paramount.
+    </blockquote>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section--sage">
+  <div class="cta-section">
+    <h2>Get in <span>touch!</span></h2>
+    <p>Whether you're looking to discuss a potential sale today or prepare for a time that fits best for you and your family, we'd love to start the conversation.</p>
+    <a href="mailto:admin@ayce-capital.com" class="cta-btn">Contact Us &rarr;</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-label">Phone</div>
+      <div class="footer-value">+1 (705) 984-6611</div>
+    </div>
+    <div>
+      <div class="footer-label">Email</div>
+      <div class="footer-value">admin@ayce-capital.com</div>
+    </div>
+    <div>
+      <div class="footer-label">Address</div>
+      <div class="footer-value">22 King Street South<br>Waterloo, ON N2J 1N8</div>
+      <div class="footer-value" style="margin-top: 8px;">521 Fifth Avenue<br>New York, NY 10175</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 - AYCE CAPITAL. ALL RIGHTS RESERVED.</span>
+    <span>TERMS OF USE &nbsp;/&nbsp; PRIVACY POLICY</span>
+  </div>
+</footer>
+
+</body>
+</html>
